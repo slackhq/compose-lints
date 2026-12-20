@@ -278,8 +278,15 @@ val KtCallExpression.isRestartableEffect: Boolean
   get() = RestartableEffects.contains(calleeExpression?.text)
 
 // From https://developer.android.com/jetpack/compose/side-effects#restarting-effects
-// Also includes Circuit's produceRetainedState
+// Also includes AndroidX Lifecycle effects and Circuit's produceRetainedState
 private val RestartableEffects by
   lazy(LazyThreadSafetyMode.NONE) {
-    setOf("LaunchedEffect", "produceState", "produceRetainedState", "DisposableEffect")
+    setOf(
+      "DisposableEffect",
+      "LaunchedEffect",
+      "LifecycleResumeEffect",
+      "LifecycleStartEffect",
+      "produceRetainedState",
+      "produceState",
+    )
   }

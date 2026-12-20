@@ -192,12 +192,16 @@ class ViewModelForwardingDetectorTest : BaseComposeLintTest() {
       """
       import androidx.compose.runtime.Composable
 
+      class MyViewModel
+
       @Composable
-      fun Content() {
-          val viewModel = weaverViewModel<MyVM>()
+      fun Content(viewModel: MyViewModel) {
           key(viewModel) { }
           val x = remember(viewModel) { "ABC" }
           LaunchedEffect(viewModel) { }
+          DisposableEffect(viewModel) { onDispose { } }
+          LifecycleStartEffect(viewModel) { onStopOrDispose { } }
+          LifecycleResumeEffect(viewModel) { onPauseOrDispose { } }
       }
       """
         .trimIndent()

@@ -5,6 +5,7 @@ Changelog
 --------------
 
 - **Fix**: Match known mutable types in `ComposeMutableParameters` by qualified name instead of simple name.
+- **Fix**: `ComposeViewModelForwarding` now allows `ViewModel` keys in `LifecycleStartEffect` and `LifecycleResumeEffect`.
 
 1.6.1
 -----
