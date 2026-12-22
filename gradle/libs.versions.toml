@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.20-Beta1"
 jdk = "27"
 jvmTarget = "17"
 lint = "32.4.1"

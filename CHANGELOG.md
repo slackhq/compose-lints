@@ -4,6 +4,8 @@ Changelog
 **Unreleased**
 --------------
 
+- Build against Kotlin `2.5.20-Beta1`.
+
 - **Fix**: Match known mutable types in `ComposeMutableParameters` by qualified name instead of simple name.
 
 1.6.1
