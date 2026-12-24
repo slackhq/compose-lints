@@ -41,7 +41,7 @@ internal fun StringOption.loadAsSet(
   delimiter: String = ",",
 ): Set<String> {
   return configuration
-    .getOption(issue, name)
+    .getOption(issue, name, defaultValue)
     ?.splitToSequence(delimiter)
     .orEmpty()
     .map(String::trim)

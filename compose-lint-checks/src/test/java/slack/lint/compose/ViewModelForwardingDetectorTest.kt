@@ -203,4 +203,69 @@ class ViewModelForwardingDetectorTest : BaseComposeLintTest() {
         .trimIndent()
     lint().files(*commonStubs, kotlin(code)).run().expectClean()
   }
+
+  @Test
+  fun `allows the forwarding of ViewModels that are used by lifecycle effects`() {
+    @Language("kotlin")
+    val code =
+      """
+      import androidx.compose.runtime.Composable
+
+      class FeedViewModel : ViewModel() {
+          fun startPolling() {}
+          fun stopPolling() {}
+      }
+
+      @Composable
+      fun FeedScreen(viewModel: FeedViewModel) {
+          LifecycleStartEffect(viewModel) {
+              viewModel.startPolling()
+              onStopOrDispose { viewModel.stopPolling() }
+          }
+      }
+
+      @Composable
+      fun DetailScreen(viewModel: FeedViewModel) {
+          LifecycleResumeEffect(viewModel) {
+              viewModel.startPolling()
+              onPauseOrDispose { viewModel.stopPolling() }
+          }
+      }
+      """
+        .trimIndent()
+    lint().files(*commonStubs, kotlin(code)).run().expectClean()
+  }
+
+  @Test
+  fun `honors configured allowed-effects option`() {
+    @Language("kotlin")
+    val code =
+      """
+      import androidx.compose.runtime.Composable
+
+      class FeedViewModel : ViewModel()
+
+      @Composable
+      fun FeedScreen(viewModel: FeedViewModel) {
+          CustomEffect(viewModel) {}
+          LaunchedEffect(viewModel) {}
+      }
+      """
+        .trimIndent()
+    lint()
+      .files(*commonStubs, kotlin(code))
+      .configureOption(ViewModelForwardingDetector.ALLOW_LIST, "CustomEffect")
+      .run()
+      .expect(
+        """
+        src/FeedViewModel.kt:8: Error: Forwarding a ViewModel through multiple @Composable functions should be avoided. Consider using state hoisting.
+
+        See https://slackhq.github.io/compose-lints/rules/#hoist-all-the-things for more information. [ComposeViewModelForwarding]
+            LaunchedEffect(viewModel) {}
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        1 errors, 0 warnings
+        """
+          .trimIndent()
+      )
+  }
 }
