@@ -274,12 +274,13 @@ val KtPropertyAccessor.declaresCompositionLocal: Boolean
 private val CompositionLocalReferenceExpressions by
   lazy(LazyThreadSafetyMode.NONE) { setOf("staticCompositionLocalOf", "compositionLocalOf") }
 
-val KtCallExpression.isRestartableEffect: Boolean
-  get() = RestartableEffects.contains(calleeExpression?.text)
+fun KtCallExpression.isRestartableEffect(effects: Set<String>): Boolean =
+  effects.contains(calleeExpression?.text)
 
 // From https://developer.android.com/jetpack/compose/side-effects#restarting-effects
 // Also includes Circuit's produceRetainedState
-private val RestartableEffects by
-  lazy(LazyThreadSafetyMode.NONE) {
-    setOf("LaunchedEffect", "produceState", "produceRetainedState", "DisposableEffect")
-  }
+internal val RestartableEffects =
+  setOf("LaunchedEffect", "produceState", "produceRetainedState", "DisposableEffect")
+
+internal val LifecycleEffects =
+  setOf("LifecycleEventEffect", "LifecycleStartEffect", "LifecycleResumeEffect")

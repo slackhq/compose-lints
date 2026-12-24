@@ -28,6 +28,15 @@ Instead, pass down the relevant data to the function, and optional lambdas for c
 
 More information: [State and Jetpack Compose](https://developer.android.com/jetpack/compose/state)
 
+!!! note "Configuration"
+    Restartable and lifecycle effects (`LaunchedEffect`, `produceState`, `produceRetainedState`, `DisposableEffect`, `LifecycleEventEffect`, `LifecycleStartEffect`, `LifecycleResumeEffect`) are allowed by default. To override this list, configure the `allowed-effects` option in `lint.xml`. Note that setting this option replaces the default list.
+
+    ```xml
+    <issue id="ComposeViewModelForwarding">
+       <option name="allowed-effects" value="LaunchedEffect,DisposableEffect,CustomEffect" />
+    </issue>
+    ```
+
 Related rule: [`ComposeViewModelForwarding`](https://github.com/slackhq/compose-lints/blob/main/compose-lint-checks/src/main/java/slack/lint/compose/ViewModelForwardingDetector.kt)
 
 ### State should be remembered in composables

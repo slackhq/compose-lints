@@ -4,6 +4,7 @@ Changelog
 **Unreleased**
 --------------
 
+- **Enhancement**: Allow lifecycle effect APIs (`LifecycleEventEffect`, `LifecycleStartEffect`, `LifecycleResumeEffect`) in `ComposeViewModelForwarding` by default, and add an `allowed-effects` option to configure the allowed effects list.
 - **Fix**: Match known mutable types in `ComposeMutableParameters` by qualified name instead of simple name.
 
 1.6.1
